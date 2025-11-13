@@ -17,7 +17,7 @@ public:
 	AVoxelChunk();
 	
 	UPROPERTY(EditDefaultsOnly, Category="Chunk")
-	int Size = 64;
+	int Size = 32;
 	
 	UPROPERTY(EditDefaultsOnly, Category="Chunk")
 	TObjectPtr<UMaterialInterface> Material;
@@ -27,10 +27,10 @@ public:
 	float SurfaceLevel = 0.0f;
 
 	UPROPERTY(EditDefaultsOnly, Category="Marching Cubes")
-	bool Interpolation = false;
+	bool Interpolation = true;
 
 	UFUNCTION(BlueprintCallable, Category="Chunk")
-	void ModifyVoxel(const FIntVector Position, const float DamageValue);
+	void ModifyVoxel(const FVector Position);
 
 	UFUNCTION(BlueprintCallable, Category="Voxel")
 	FIntVector WorldToVoxelPosition(const FVector& Position);

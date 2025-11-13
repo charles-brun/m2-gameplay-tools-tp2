@@ -43,9 +43,8 @@ void ATerrainDestructionProjectile::OnHit(UPrimitiveComponent* HitComp, AActor* 
 			AVoxelChunk* VoxelChunk = Cast<AVoxelChunk>(OtherActor);
 			if (VoxelChunk != nullptr)
 			{
-				VoxelChunk->ModifyVoxel(VoxelChunk->WorldToLocalVoxelPosition(Hit.Location - Hit.Normal, VoxelChunk->Size), 0.5);
+				VoxelChunk->ModifyVoxel(Hit.Location - Hit.Normal);
 			}
 		}
-		Destroy();
 	}
 }

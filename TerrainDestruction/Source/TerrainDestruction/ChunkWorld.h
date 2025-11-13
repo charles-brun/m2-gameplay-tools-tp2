@@ -19,7 +19,7 @@ public:
 	TObjectPtr<UMaterialInterface> Material;
 	
 	UPROPERTY(EditInstanceOnly, Category="Chunk")
-	int Size = 16;
+	int Size = 8;
 
 	UPROPERTY(EditInstanceOnly, Category="Height Map")
 	float Frequency = 0.03f;

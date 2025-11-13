@@ -58,13 +58,23 @@ void AVoxelChunk::Setup()
 void AVoxelChunk::GenerateHeightMap()
 {
 	FVector Position = GetActorLocation() / 100;
-	for (int x = 0; x <= Size; ++x)
+	for (int x = 0; x <= Size; x++)
 	{
-		for (int y = 0; y <= Size; ++y)
+		for (int y = 0; y <= Size; y++)
 		{
-			for (int z = 0; z <= Size; ++z)
+			const float PosX = x + Position.X;
+			const float PosY = y + Position.Y;
+			
+			const int Height = FMath::Clamp(FMath::RoundToInt((Noise->GetNoise(PosX, PosY) + 1) * Size / 2), 0, Size);
+
+			for (int z = 0; z < Height; z++)
 			{
-				Voxels[GetVoxelIndex(x,y,z)] = Noise->GetNoise(x + Position.X, y + Position.Y, z + Position.Z);
+				Voxels[GetVoxelIndex(x,y,z)] = 1.f;
+			}
+
+			for (int z = Height; z < Size; z++)
+			{
+				Voxels[GetVoxelIndex(x,y,z)] = -1.f;
 			}
 		}
 	}
@@ -182,9 +192,10 @@ float AVoxelChunk::GetInterpolationOffset(const float V1, const float V2) const
 	return Delta == 0.0f ? SurfaceLevel : (SurfaceLevel - V1) / Delta;
 }
 
-void AVoxelChunk::ModifyVoxel(const FIntVector Position, const float DamageValue)
+void AVoxelChunk::ModifyVoxel(const FVector Position)
 {
-	Voxels[GetVoxelIndex(Position.X, Position.Y, Position.Z)] = -1;
+	FIntVector VoxelPosition = WorldToLocalVoxelPosition(Position, Size);
+	Voxels[GetVoxelIndex(VoxelPosition.X, VoxelPosition.Y, VoxelPosition.Z)] = -1.f;
 	ClearMesh();
 	GenerateMesh();
 	ApplyMesh();

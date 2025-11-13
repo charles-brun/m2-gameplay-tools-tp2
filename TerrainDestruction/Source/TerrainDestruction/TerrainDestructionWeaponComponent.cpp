@@ -20,6 +20,20 @@ UTerrainDestructionWeaponComponent::UTerrainDestructionWeaponComponent()
 	MuzzleOffset = FVector(100.0f, 0.0f, 10.0f);
 }
 
+void UTerrainDestructionWeaponComponent::BeginPlay()
+{
+	ACharacter* Player = UGameplayStatics::GetPlayerCharacter(GetWorld(),0);
+	if (Player == nullptr)
+	{
+		return;
+	}
+	Character = Cast<ATerrainDestructionCharacter>(Player);
+	if (Character == nullptr)
+	{
+		return;
+	}
+	AttachWeapon(Character);
+}
 
 void UTerrainDestructionWeaponComponent::Fire()
 {
